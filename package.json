@@ -2,6 +2,14 @@
   "name": "lean-typescript",
   "version": "0.1.0",
   "description": "Check Lean 4 proof terms, explore tactics and evaluate expressions in TypeScript.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakehouse-Typescript/lean-typescript.git"
+  },
+  "homepage": "https://github.com/Lakehouse-Typescript/lean-typescript",
+  "bugs": {
+    "url": "https://github.com/Lakehouse-Typescript/lean-typescript/issues"
+  },
   "type": "module",
   "license": "Apache-2.0",
   "keywords": [
