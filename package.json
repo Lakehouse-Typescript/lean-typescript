@@ -1,0 +1,62 @@
+{
+  "name": "lean-typescript",
+  "version": "0.1.0",
+  "description": "Check Lean 4 proof terms, explore tactics and evaluate expressions in TypeScript.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "keywords": [
+    "lean",
+    "lean4",
+    "theorem-proving",
+    "dependent-types",
+    "proof-checker",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    },
+    "./errors": {
+      "types": "./dist/error-catalog.d.ts",
+      "default": "./dist/error-catalog.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "lean-ts": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "LICENSE",
+    "README.md",
+    "FEATURES.md",
+    "reference/README.md"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.examples.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:lean": "npm run build && node --test reference/*.test.mjs",
+    "test:package": "node scripts/package.mjs",
+    "demo": "npm run build && node dist/cli.js examples/Proofs.lean && node examples/interactive.mjs",
+    "prepack": "npm run build",
+    "format": "prettier --write src test scripts examples/*.{ts,mjs} reference/*.mjs package.json tsconfig*.json"
+  },
+  "devDependencies": {
+    "@types/node": ">=20",
+    "prettier": ">=3",
+    "typescript": ">=5.7"
+  }
+}
