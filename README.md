@@ -2,9 +2,11 @@
 
 Check theorems, inspect goals and evaluate expressions with a standalone TypeScript implementation of a Lean 4 subset. An optional Node.js adapter runs the official compiler for complete Lean projects.
 
-Node.js 20+ · [Features](FEATURES.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
+Node.js 20+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/lean-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/lean-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
-## Try it locally
+<a id="try-it-locally"></a>
+
+## Quick start
 
 From this checkout, run the [proof examples](examples/Proofs.lean) and [interactive session](examples/interactive.mjs).
 

@@ -6,7 +6,7 @@
     "type": "git",
     "url": "git+https://github.com/Lakehouse-Typescript/lean-typescript.git"
   },
-  "homepage": "https://github.com/Lakehouse-Typescript/lean-typescript",
+  "homepage": "https://github.com/Lakehouse-Typescript/lean-typescript#readme",
   "bugs": {
     "url": "https://github.com/Lakehouse-Typescript/lean-typescript/issues"
   },
@@ -50,6 +50,7 @@
     "LICENSE",
     "README.md",
     "FEATURES.md",
+    "GUIDE.md",
     "reference/README.md"
   ],
   "scripts": {
