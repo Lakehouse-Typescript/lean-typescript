@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
 import { text } from "node:stream/consumers";
 import { parseArgs } from "node:util";
@@ -17,6 +18,10 @@ Read a file or standard input. Use the standalone TypeScript checker by default.
   --lean          Use the installed Lean compiler for trusted source
   --lake          Run Lean through the current Lake project
   -h, --help      Show this help
+  --version       Print the package version
+
+Example:
+  lean-ts --eval "6 * 7"
 
 Set LEAN_BIN or LAKE_BIN to select a specific executable.`;
 
@@ -30,8 +35,13 @@ async function main() {
       lean: { type: "boolean" },
       lake: { type: "boolean" },
       help: { type: "boolean", short: "h" },
+      version: { type: "boolean" },
     },
   });
+  if (values.version)
+    return console.log(
+      createRequire(import.meta.url)("../package.json").version,
+    );
   if (values.help) {
     console.log(usage);
     return;
@@ -90,6 +100,14 @@ main().catch((error: unknown) => {
   const message = error instanceof Error ? error.message : String(error);
   if (process.argv.includes("--json"))
     console.log(JSON.stringify({ ok: false, error: message }));
+  else if (
+    error instanceof Error &&
+    "code" in error &&
+    error.code === "ERR_PARSE_ARGS_UNKNOWN_OPTION"
+  )
+    console.error(
+      `lean-ts: ${message.split(". To specify a positional argument")[0]}\nRun lean-ts --help for usage.`,
+    );
   else console.error("lean-ts: " + message);
   process.exitCode = 2;
 });

@@ -1,6 +1,6 @@
-# Lean TypeScript — Check Lean 4 proofs in Node.js and browsers
+# Lean TypeScript
 
-Check theorems, inspect goals and evaluate expressions with a standalone TypeScript implementation of a Lean 4 subset. An optional Node.js adapter runs the official compiler for complete Lean projects.
+Step through a Lean 4 proof and see which goals remain after each tactic. The TypeScript checker handles a subset of Lean 4 in Node.js and browsers. For full projects, the optional Node.js adapter runs the official Lean compiler.
 
 Node.js 20+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/lean-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/lean-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
@@ -8,14 +8,16 @@ Node.js 20+ · [Quick start](#quick-start) · [Features](https://github.com/Lake
 
 ## Quick start
 
-From this checkout, run the [proof examples](examples/Proofs.lean) and [interactive session](examples/interactive.mjs).
+From the repository root, run the [proof examples](examples/Proofs.lean) and the [interactive session](examples/interactive.mjs).
 
 ```sh
 npm ci
 npm run demo
 ```
 
-The demo checks 12 declarations. It evaluates three expressions, including the sum of the first ten positive integers (`55`) and the exact value of 2¹⁰⁰. The interactive session proves one proposition two ways.
+The checker evaluates three expressions. You’ll see `42`, the sum of the first ten positive integers (`55`) and the exact value of 2¹⁰⁰, then `Checked 12 declarations`.
+
+The interactive session proves `P ∧ Q → Q ∧ P` two ways. Watch how `constructor` splits the proof into two goals, `Q` and `P`, before the session prints the proof term.
 
 ## Guides
 
