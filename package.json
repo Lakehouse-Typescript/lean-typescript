@@ -61,10 +61,14 @@
     "test:package": "node scripts/package.mjs",
     "demo": "npm run build && node dist/cli.js examples/Proofs.lean && node examples/interactive.mjs",
     "prepack": "npm run build",
-    "format": "prettier --write src test scripts examples/*.{ts,mjs} reference/*.mjs package.json tsconfig*.json"
+    "format": "prettier --write src test scripts examples/*.{ts,mjs} reference/*.mjs package.json tsconfig*.json",
+    "lint": "node scripts/lint.mjs",
+    "lint:folders": "node scripts/lint.mjs --folders",
+    "lint:code": "oxlint . --disable-nested-config --format unix"
   },
   "devDependencies": {
     "@types/node": ">=20",
+    "oxlint": ">=1.95.0",
     "prettier": ">=3",
     "typescript": ">=5.7"
   }
