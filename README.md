@@ -2,7 +2,7 @@
 
 Step through a Lean 4 proof and see which goals remain after each tactic. The TypeScript checker handles a subset of Lean 4 in Node.js and browsers. For full projects, the optional Node.js adapter runs the official Lean compiler.
 
-Node.js 20+ · [Quick start](#quick-start) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/lean-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/lean-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
+Node.js 20+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/lean-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/lean-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
 <a id="try-it-locally"></a>
 
@@ -24,6 +24,18 @@ The interactive session proves `P ∧ Q → Q ∧ P` two ways. Watch how `constr
 After `npm run build`, use `node dist/cli.js --help` for options or `node dist/cli.js --version` to check the version. The installed command is `lean-ts`.
 
 Run `node dist/cli.js --eval "6 * 7"` to get `42`. Replace `--eval` with `--check` to see the expression’s type instead of its value.
+
+## Install from source
+
+From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `lean-ts` CLI.
+
+```sh
+npm install
+app=$(mktemp -d)
+npm pack --silent --pack-destination "$app"
+npm --prefix "$app" install "$app"/*.tgz
+"$app/node_modules/.bin/lean-ts" --version
+```
 
 ## Guides
 

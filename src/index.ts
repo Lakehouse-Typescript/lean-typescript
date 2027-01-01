@@ -51,13 +51,25 @@ export interface ProofGoal {
   observation: string;
 }
 
-export interface ProofState {
-  readonly goals: readonly ProofGoal[];
-  readonly done: boolean;
-  /** Display form of the proof term, available after kernel validation. */
-  readonly term: string | null;
+export type ProofState = {
   /** Return a new snapshot. The original remains available for other branches. */
   step(tactics: string): ProofState;
+} & (
+  | {
+      readonly done: true;
+      readonly goals: readonly [];
+      /** Display form of the proof term after kernel validation. */
+      readonly term: string;
+    }
+  | {
+      readonly done: false;
+      readonly goals: readonly [ProofGoal, ...ProofGoal[]];
+      readonly term: null;
+    }
+);
+
+function hasGoals(goals: ProofGoal[]): goals is [ProofGoal, ...ProofGoal[]] {
+  return goals.length > 0;
 }
 
 function snapshot(
@@ -66,8 +78,10 @@ function snapshot(
   target: Expr,
   state: State,
 ): ProofState {
-  const done = state.goals.length === 0;
-  if (done) new Kernel(decls, steps).check(state.term, target, []);
+  function step(tactics: string): ProofState {
+    const e = new Elaborator(new Kernel(decls, steps));
+    return snapshot(decls, steps, target, execute(e, state, tokenize(tactics)));
+  }
   const goals = state.goals.map((g) => ({
     hypotheses: g.ctx.map((l) => ({
       name: l.variable.name,
@@ -76,20 +90,11 @@ function snapshot(
     target: pretty(g.target, g.ctx),
     observation: describe(g),
   }));
-  return {
-    done,
-    goals,
-    term: done ? pretty(state.term) : null,
-    step(tactics) {
-      const e = new Elaborator(new Kernel(decls, steps));
-      return snapshot(
-        decls,
-        steps,
-        target,
-        execute(e, state, tokenize(tactics)),
-      );
-    },
-  };
+  if (hasGoals(goals)) {
+    return { done: false, goals, term: null, step };
+  }
+  new Kernel(decls, steps).check(state.term, target, []);
+  return { done: true, goals: [], term: pretty(state.term), step };
 }
 
 interface Scope {
