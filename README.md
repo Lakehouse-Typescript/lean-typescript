@@ -23,7 +23,7 @@ The interactive session proves `P ∧ Q → Q ∧ P` two ways. Watch how `constr
 
 After `npm run build`, use `node dist/cli.js --help` for options or `node dist/cli.js --version` to check the version. The installed command is `lean-ts`.
 
-Run `node dist/cli.js --eval "6 * 7"` to get `42`. Replace `--eval` with `--check` to see the expression’s type instead of its value.
+Run `node dist/cli.js --eval "6 * 7"` to get `42`. Run `node dist/cli.js --check "6 * 7"` to see the expression’s type.
 
 ## Install from source
 
