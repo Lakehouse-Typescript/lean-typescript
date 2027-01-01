@@ -1,5 +1,9 @@
 # Language and API
 
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line) · [Guide](GUIDE.md)
+
+[Standalone language](#standalone-language) · [Proofs](#proofs) · [TypeScript API](#typescript-api) · [Official compiler](#official-compiler)
+
 ## Standalone language
 
 The TypeScript checker implements a focused fragment of Lean 4. This table describes its scope. The [compiler adapter](#official-compiler) serves projects that use the full language and libraries.

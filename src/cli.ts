@@ -18,7 +18,7 @@ Read a file or standard input. Use the standalone TypeScript checker by default.
   --lean          Use the installed Lean compiler for trusted source
   --lake          Run Lean through the current Lake project
   -h, --help      Show this help
-  --version       Print the package version
+  --version       Print the installed version
 
 Example:
   lean-ts --eval "6 * 7"

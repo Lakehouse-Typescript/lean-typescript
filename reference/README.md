@@ -1,5 +1,7 @@
 # Reference checks
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](../GUIDE.md)
+
 The standalone checker follows the [Lean type system](https://lean-lang.org/doc/reference/latest/The-Type-System/), [universe rules](https://lean-lang.org/doc/reference/latest/The-Type-System/Universes/) and [tactic model](https://lean-lang.org/theorem_proving_in_lean4/Tactics/). The primitive signatures and natural number reductions use the [Lean 4.37.1 prelude](https://github.com/leanprover/lean4/blob/v4.37.1/src/Init/Prelude.lean) as a reference.
 
 ## Run locally

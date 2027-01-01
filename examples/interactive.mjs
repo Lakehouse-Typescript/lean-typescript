@@ -1,3 +1,5 @@
+// Run `npm run demo` from the repository root.
+
 import { Lean } from "lean-typescript";
 
 const lean = new Lean();

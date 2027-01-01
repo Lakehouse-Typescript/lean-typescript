@@ -1,6 +1,6 @@
 # Lean 4 proof checking and evaluation
 
-[Project overview and quick start](README.md)
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line) · [Features](FEATURES.md)
 
 - [Check a theorem](#check-a-theorem)
 - [Explore a proof](#explore-a-proof)
