@@ -1,4 +1,4 @@
-# Lean TypeScript
+# Lean TypeScript - Explore Lean 4 tactics and check proof steps
 
 Step through a Lean 4 proof and see which goals remain after each tactic. The TypeScript checker handles a subset of Lean 4 in Node.js and browsers. For full projects, the optional Node.js adapter runs the official Lean compiler.
 
